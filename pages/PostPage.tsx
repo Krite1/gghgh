@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Post } from '../types';
@@ -28,27 +27,32 @@ const PostPage: React.FC = () => {
   }
 
   return (
-    <article className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-      <img className="w-full h-64 md:h-96 object-cover" src={post.gambar} alt={post.judul} />
-      <div className="p-6 sm:p-8 lg:p-12">
-        <header className="mb-8">
-            <Link to="/" className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-500 font-semibold text-sm mb-4 inline-block">
-                &larr; Kembali ke Semua Artikel
-            </Link>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight">{post.judul}</h1>
-          <div className="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
-            <span>Oleh {post.penulis}</span>
-            <span className="mx-2">&bull;</span>
-            <span>{post.tanggal}</span>
-          </div>
-        </header>
-        <div className="prose prose-lg dark:prose-invert max-w-none">
-          {post.konten.split('\n\n').map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
+    <div className="max-w-4xl mx-auto">
+      <div className="mb-6">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Kembali ke Semua Artikel
+        </Link>
       </div>
-    </article>
+      <article className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+        <img className="w-full h-64 md:h-96 object-cover" src={post.gambar} alt={post.judul} />
+        <div className="p-6 sm:p-8 lg:p-12">
+          <header className="mb-8">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight">{post.judul}</h1>
+            <div className="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+              <span>Oleh {post.penulis}</span>
+              <span className="mx-2">&bull;</span>
+              <span>{post.tanggal}</span>
+            </div>
+          </header>
+          <div className="prose prose-lg dark:prose-invert max-w-none">
+            {post.konten.split('\n\n').map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
   );
 };
 
