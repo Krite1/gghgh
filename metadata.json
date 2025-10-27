@@ -1,0 +1,5 @@
+{
+  "name": "Blog Statis dengan React & Tailwind",
+  "description": "Sebuah aplikasi blog statis yang dibuat menggunakan React, TypeScript, dan Tailwind CSS. Konten blog dikelola melalui sebuah file data, mensimulasikan penggunaan file CSV lokal.",
+  "requestFramePermissions": []
+}

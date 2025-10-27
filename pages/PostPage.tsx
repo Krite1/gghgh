@@ -1,0 +1,55 @@
+
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { Post } from '../types';
+import { getPostBySlug } from '../services/postService';
+
+const PostPage: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const [post, setPost] = useState<Post | null>(null);
+
+  useEffect(() => {
+    if (slug) {
+      const foundPost = getPostBySlug(slug);
+      setPost(foundPost || null);
+    }
+  }, [slug]);
+
+  if (!post) {
+    return (
+      <div className="text-center py-20">
+        <h2 className="text-2xl font-bold mb-4">Artikel tidak ditemukan</h2>
+        <p className="text-gray-500 dark:text-gray-400 mb-6">Maaf, kami tidak dapat menemukan artikel yang Anda cari.</p>
+        <Link to="/" className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-500 font-semibold">
+          &larr; Kembali ke Beranda
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <article className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+      <img className="w-full h-64 md:h-96 object-cover" src={post.gambar} alt={post.judul} />
+      <div className="p-6 sm:p-8 lg:p-12">
+        <header className="mb-8">
+            <Link to="/" className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-500 font-semibold text-sm mb-4 inline-block">
+                &larr; Kembali ke Semua Artikel
+            </Link>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight">{post.judul}</h1>
+          <div className="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+            <span>Oleh {post.penulis}</span>
+            <span className="mx-2">&bull;</span>
+            <span>{post.tanggal}</span>
+          </div>
+        </header>
+        <div className="prose prose-lg dark:prose-invert max-w-none">
+          {post.konten.split('\n\n').map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+export default PostPage;
